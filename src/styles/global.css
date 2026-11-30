@@ -209,11 +209,10 @@ h1 {
 
     .section {
         width: 100%;
-        height: 100svh;
+        height: auto;
         min-height: 100svh;
+        overflow: visible;
         box-sizing: border-box;
-        overflow-y: auto;
-        overflow-x: hidden;
     }
 }
 
@@ -369,6 +368,7 @@ h1 {
     align-items: center;
     width: 100%;
     aspect-ratio: 100/60;
+    padding-bottom: 5cqw;
     
 }
 
@@ -378,11 +378,37 @@ h1 {
 }
 
 .about-img img {
+    --corner: 4cqw;        /* size of the corners */
+    --thick: 0.35cqw;     /* thickness of the border */
+    --gap: 1.5cqw;      /* gap between border and image */
+
     width: 100%;
-    object-fit: cover;
-    border-top: 1rem solid var(--yellow);
-    border-bottom: 3.5rem solid var(--yellow);
     aspect-ratio: 3/4;
+    object-fit: cover;
+
+    padding: calc(var(--gap) + var(--thick));
+    outline: var(--thick) solid var(--yellow);
+    outline-offset: calc(-1 * var(--thick));
+
+    /* creates four corner border */
+
+    -webkit-mask:
+        conic-gradient(at var(--corner) var(--corner), #0000 75%, #000 0)
+        0 0 / calc(100% - var(--corner)) calc(100% - var(--corner)),
+        linear-gradient(#000 0 0) content-box;
+
+        /* for web compatibility */
+    mask:
+        conic-gradient(at var(--corner) var(--corner), #0000 75%, #000 0)
+        0 0 / calc(100% - var(--corner)) calc(100% - var(--corner)),
+        linear-gradient(#000 0 0) content-box;
+
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.about-img img:hover {
+    outline-offset: calc(var(--gap) / -1); 
 }
 
 .about-all {
@@ -394,7 +420,7 @@ h1 {
     font-size: 4cqw;
     letter-spacing: 0.3cqw;
     color: var(--white);
-    padding-bottom: 2cqw;
+    padding-bottom: 0.5cqw;
 }
 
 .head-yellow {
@@ -428,6 +454,7 @@ h1 {
 
 .personal-cont {
     padding: 1.1em;
+    padding-left: 2.5cqw;
     font-family: var(--font-mono);
     font-weight: 500;
     font-size: inherit;
@@ -439,10 +466,12 @@ h1 {
 
 @media (max-width: 900px) {
     .about {
-        padding: 3rem 1.5rem;
+        padding: 0 1.5rem;
     }
 
     .about-cont {
+        container-type: normal;
+        aspect-ratio: auto;
         padding-top: 1rem;
         grid-template-columns: 1fr;
     }
@@ -479,6 +508,78 @@ h1 {
     }
 
     .personal-cont {
-        padding: 1rem 0;
+        padding: 4cqw 0 0 4cqw;
+    }
+}
+
+/* SKILLS SECTION */
+
+.skills-all {
+    padding: 6.8cqw 7cqw 6.8cqw 2cqw;
+    font-size: 1.4cqw;
+}
+
+.skills-cont {
+    padding: 6.8cqw 7cqw;
+    font-size: 1.4cqw;
+    padding-bottom: 5cqw;
+}
+
+.skills-head {
+    font-size: 4cqw;
+    letter-spacing: 0.3cqw;
+    color: var(--white);
+    padding-bottom: 1cqw;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6cqw;
+}
+
+.skills-card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    background: var(--paper);
+    color: var(--black);
+    padding: 1.2em 1.4em;
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: 1.6em;
+    box-shadow: 0 0 0 0 var(--yellow),
+        inset 0 0 0 0.1cqw var(--yellow);
+}
+
+.skills-card:hover {
+    background: var(--yellow);
+    transform: translate(-0.3cqw, -0.3cqw);
+    box-shadow: 0.6cqw 0.6cqw 0 0 var(--paper),
+        inset 0 0 0 0.1cqw var(--paper);
+}
+
+@media (max-width: 900px) {
+    .skills-grid {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 1rem;
+    }
+
+    .skills-head {
+        font-size: 2rem;
+    }
+
+    .skills-card {
+        min-height: 5rem;
+        padding: 1rem;
+        font-size: 1.2rem;
+        box-shadow: 0 0 0 0 var(--yellow),
+            inset 0 0 0 2px var(--yellow);
+    }
+
+    .skills-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 0 var(--paper),
+            inset 0 0 0 2px var(--paper);
     }
 }

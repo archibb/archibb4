@@ -1,4 +1,7 @@
+import { motion } from "motion/react"
 import about from '../assets/about-profile.jpg'
+
+const ease = [0.22, 1, 0.36, 1]
 
 function About() {
     return (
@@ -22,13 +25,15 @@ function About() {
 
                     <div className="about-desc-cont">
                         <div className="about-desc">
-                            <p className="head-desc"> I'm Iza Bless Baridji, a sophomore from <span className="desc-yellow"> <br />
+                            <p className="head-desc"> I'm <span className="desc-yellow"> Iza Bless Baridji</span>, a sophomore from 
                             Bachelor of Science in Information Technology
-                                    (BSIT) </span> in Cavite State University - Silang Campus. <br /> 
+                                    (BSIT) at Cavite State University - Silang Campus. <br />
+                            
                             </p>
 
                             <p className="desc">
                                 I mostly create things out of boredom, but I always give my full effort when I'm doing them. <br />
+                                Currently, I'm building my skills in web development and designing with HTML, CSS, and React JS. <br />
                             </p>
                         </div>            
                     </div>
