@@ -23,7 +23,6 @@ function Navbar () {
         aria-controls="nav-panel" 
         onClick={() => setOpen(!open)}>
 
-          <span> INDEX </span>
           <FaBars aria-hidden="true" />
 
       </button>
