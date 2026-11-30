@@ -91,6 +91,9 @@ h1 {
     color: var(--yellow);
 }
 
+.head-yellow {
+    color: var(--yellow); /* yellow text emphasis in head titles*/
+}
 
 /* for mobile */
 .nav-toggle {
@@ -423,10 +426,6 @@ h1 {
     padding-bottom: 0.5cqw;
 }
 
-.head-yellow {
-    color: var(--yellow);
-}
-
 .about-desc-cont {
     background-color:transparent;
     padding: 1.1em;
@@ -465,14 +464,10 @@ h1 {
 }
 
 @media (max-width: 900px) {
-    .about {
-        padding: 0 1.5rem;
-    }
 
     .about-cont {
         container-type: normal;
         aspect-ratio: auto;
-        padding-top: 1rem;
         grid-template-columns: 1fr;
     }
 
