@@ -1,7 +1,24 @@
 import { motion } from "motion/react"
 import about from '../assets/about-profile.jpg'
+import td from '../assets/personal/taxi-driver.jpg'
+import dc from '../assets/personal/detective-conan.jpg'
+import cm from '../assets/personal/couple-of-mirrors.jpg'
+import fe from '../assets/personal/formidable-eyes.jpg'
+import creatives from '../assets/personal/creatives.jpg'
+import writing from '../assets/personal/writing.jpg'
+import gaming from '../assets/personal/gaming.jpg'
 
 const ease = [0.22, 1, 0.36, 1]
+
+const personal = [
+    { label: "K-Drama", img: [td]},
+    { label: "Anime", img: [dc] },
+    { label: "C-Drama", img: [cm]},
+    { label: "Novel", img: [fe]},
+    { label: "Creatives", img: [creatives]},
+    { label: "Self-indulgent writing", img: [writing]},
+    { label: "Gaming", img: [gaming]}
+]
 
 function About() {
     return (
@@ -38,17 +55,21 @@ function About() {
                         </div>            
                     </div>
 
-                    <div className="personal-cont">
-                        <ul className="interests-list">
-                                <h4 style={{ color: 'rgba(242, 194, 62)'}}> INTERESTS & HOBBIES </h4>
-                            <li> self-indulgent writing </li>
-                            <li> reading au/books/e-books </li>
-                            <li> watching thai series </li>
-                            <li> detective/mystery stuffs </li>
-                            <li> creatives </li>
-                            <li> journaling </li>
+                    <div className="personal-cont"> 
+                        <h3 className="personal-head">
+                            FAVORITE / INTEREST / HOBBIES
+                        </h3>
+                        <ul className="personal-grid">
+                        {personal.map(({label, img}) => (
+                            <li key={label} className="personal-card"> 
+                                <img src={img} alt={label} />
+                                <span className="personal-label">{label}</span>
+                            </li>
+                            ))}
                         </ul>
                     </div>
+
+                               
                 </div>
             </div>
         </section>

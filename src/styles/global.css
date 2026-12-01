@@ -425,6 +425,7 @@ a.active {
 .about-desc-cont {
     background-color:transparent;
     padding: 1.1em;
+    margin-bottom: 2cqw;
     border-radius: 1.2cqw;
     border: none;
     box-shadow: 
@@ -447,16 +448,34 @@ a.active {
     font-weight: 500;
 }
 
-.personal-cont {
-    padding: 1.1em;
-    padding-left: 2.5cqw;
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: inherit;
+.personal-head {
+    color: var(--yellow);
+    padding-bottom: 0.5cqw;
 }
 
-.interests-list li::marker {
-    content: "✦ ";
+.personal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1.6cqw;
+}
+
+.personal-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    transition: transform 0.2s;
+}
+
+.personal-card img {
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    box-shadow: 0 0 0 0.1cqw var(--paper);
+}
+
+.personal-label {
+    font-size: 0.7em;
+    font-family: var(--font-body);
+    font-weight: 600;
 }
 
 @media (max-width: 900px) {
@@ -485,6 +504,7 @@ a.active {
 
     .about-desc-cont {
         padding: 1.5rem;
+        margin-bottom: 1.5rem;
         border-radius: 1rem;
         box-shadow: 0 0 2px var(--yellow),
             0 0 10px var(--yellow);
@@ -498,8 +518,17 @@ a.active {
         font-size: 1.1rem;
     }
 
-    .personal-cont {
-        padding: 4cqw 0 0 4cqw;
+    .personal-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .personal-card img {
+        box-shadow: 0 0 0 2px var(--paper);
+    }
+
+    .personal-label {
+        font-size: 1rem;
     }
 }
 
