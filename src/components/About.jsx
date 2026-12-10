@@ -1,4 +1,5 @@
-import { motion } from "motion/react"
+import { Swiper, SwiperSlide } from "swiper/react"
+import "swiper/css"
 import about from '../assets/about-profile.jpg'
 import td from '../assets/personal/taxi-driver.jpg'
 import dc from '../assets/personal/detective-conan.jpg'
@@ -7,20 +8,24 @@ import fe from '../assets/personal/formidable-eyes.jpg'
 import creatives from '../assets/personal/creatives.jpg'
 import writing from '../assets/personal/writing.jpg'
 import gaming from '../assets/personal/gaming.jpg'
+import music from '../assets/personal/music.jpg'
+import asmr from '../assets/personal/optometry.jpg'
 
-const ease = [0.22, 1, 0.36, 1]
 
 const personal = [
-    { label: "K-Drama", img: [td]},
-    { label: "Anime", img: [dc] },
-    { label: "C-Drama", img: [cm]},
-    { label: "Novel", img: [fe]},
-    { label: "Creatives", img: [creatives]},
-    { label: "Self-indulgent writing", img: [writing]},
-    { label: "Gaming", img: [gaming]}
+    { label: "Taxi Driver", desc:'Favorite Mystery-Action Drama', img: td},
+    { label: "Case Closed", desc:'Favorite Anime', img: dc },
+    { label: "Couple of Mirrors", desc:'Favorite Mystery-Action Chinese drama', img: cm},
+    { label: "Khom Khlang", desc:'Favorite Thai novel', img: fe},
+    { label: "Music", desc:'Chase Atlantic, Cup of Joe, Any Names Okay, The Ivy', img: music},
+    { label: "ASMR", desc:'medical asmr, optometry amsr', img: asmr},
+    { label: "Creatives", desc:'drawing & DIY crafts', img: creatives},
+    { label: "Writing", desc:'self-indulgent fanfic/au writing', img: writing},
+    { label: "Gaming", desc:'Minecraft!', img: gaming},
 ]
 
 function About() {
+    
     return (
         <section id="about" className="about section">
             <div className="about-cont">
@@ -50,27 +55,67 @@ function About() {
 
                             <p className="desc">
                                 I mostly create things out of boredom, but I always give my full effort when I'm doing them. <br />
-                                Currently, I'm building my skills in web development and designing with HTML, CSS, and React JS. <br />
+                                
+                                Currently, I'm developing my skills in web development and designing with 
+                                <span className="udl"> HTML</span>, <span className="udl">CSS</span>, and <span className="udl">React JS. </span><br />
                             </p>
                         </div>            
                     </div>
 
-                    <div className="personal-cont"> 
-                        <h3 className="personal-head">
-                            FAVORITE / INTEREST / HOBBIES
-                        </h3>
-                        <ul className="personal-grid">
-                        {personal.map(({label, img}) => (
-                            <li key={label} className="personal-card"> 
-                                <img src={img} alt={label} />
-                                <span className="personal-label">{label}</span>
-                            </li>
-                            ))}
-                        </ul>
-                    </div>
+                    <div className="personal-cont">
+                        <div className="personal-header">
 
-                               
-                </div>
+                            <h3 className="personal-head">
+                            MY COMFORT SPACE
+                            </h3>
+
+                            <span className="more">
+                                Swipe for more →
+                            </span>
+                        </div>
+
+                        <Swiper
+                            
+                            spaceBetween={12}
+                            slidesPerView={2}
+                            breakpoints={{
+                                480: {
+                                    slidesPerView: 3
+                                },
+                                760: {
+                                    slidesPerView: 4
+                                },
+                                1024: {
+                                    slidesPerView: 5
+                                }
+                            }}
+
+                            allowTouchMove={true}
+                            grabCursor={true}
+
+                            className="personal-swiper"
+                        >
+
+                        {personal.map(({label, desc, img}) => (
+                            <SwiperSlide key={label} className="personal-card">
+
+                                <div className="personal-blur">
+                                    <img src={img} alt={label} />
+                                
+                                    <div className="details">
+                                        <span className="personal-label">{label}</span>
+                                        <span className="personal-desc">{desc}</span>
+                                    </div>
+                                </div>
+                            </SwiperSlide>
+                            ))}
+                        </Swiper>
+
+                        <span className="more-mobile">
+                            Swipe for more →
+                        </span>
+                    </div>   
+                </div>       
             </div>
         </section>
     )

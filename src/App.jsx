@@ -3,6 +3,7 @@ import Hero from "./components/Hero"
 import About from "./components/About"
 import Skills from "./components/Skills"
 import Contact from "./components/Contact"
+import Education from "./components/Education"
 
 function App() {
 
@@ -12,6 +13,7 @@ function App() {
       <main>
         <Hero />
         <About />
+        <Education />
         <Skills />
         <Contact />
     </main>

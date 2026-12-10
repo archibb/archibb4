@@ -411,7 +411,7 @@ a.active {
 }
 
 .about-all {
-    padding: 6.8cqw 7cqw 6.8cqw 2cqw;
+    padding: 3cqw 7cqw 6.8cqw 2cqw;
     font-size: 1.4cqw;
 }
 
@@ -428,10 +428,7 @@ a.active {
     margin-bottom: 2cqw;
     border-radius: 1.2cqw;
     border: none;
-    box-shadow: 
-        0 0 0.15cqw var(--yellow),
-        0 0 0.8cqw var(--yellow),
-        0 0 0 rgba(242, 194, 62, 0.6); 
+    box-shadow: 0 0 0 0.05cqw var(--yellow); 
 }
 
 .head-desc {
@@ -444,39 +441,130 @@ a.active {
     color: var(--yellow);
 }
 .desc {
-    font-size: 0.85em;
-    font-weight: 500;
+    margin-top: 0.5em;
+    font-size: 0.80em;
+    font-weight: 300;
+    line-height: 1.4;
+}
+
+.udl {
+    color: var(--yellow);
+    font-weight: 600;
+}
+
+/* MY COMFORT SPACE (About sub-section) */
+
+.personal-cont {
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+}
+
+.personal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5cqw;
 }
 
 .personal-head {
     color: var(--yellow);
     padding-bottom: 0.5cqw;
+    margin: 0;
 }
 
-.personal-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 1.6cqw;
+.more {
+    color: var(--yellow);
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.50;
+    white-space: nowrap;
+}
+
+.more-mobile {
+    display: none;
+}
+
+.personal-swiper {
+    width: 100%;
+    min-width: 0;
+    padding: 1cqw 0.5cqw 1cqw;
+}
+
+.personal-swiper .swiper-slide {
+    height: auto;
 }
 
 .personal-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5em;
-    transition: transform 0.2s;
+    min-width: 0;
+    padding: 0.3cqw;
 }
 
-.personal-card img {
+.personal-blur {
+    position: relative;
     aspect-ratio: 2/3;
+    overflow: hidden;
+    box-shadow: 0 0 0 0.03cqw var(--paper);
+    transition: box-shadow 0.25s;
+}
+
+.personal-blur img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    box-shadow: 0 0 0 0.1cqw var(--paper);
+    display: block;
+    transition: filter 0.3s, transform 0.3s;
+}
+
+.details {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.8em;
+    text-align: center;
+    background: rgb(0, 0, 0, 0.35);
+    opacity: 0;
+    transition: opacity 0.3s;
 }
 
 .personal-label {
-    font-size: 0.7em;
+    font-size: 0.6em;
     font-family: var(--font-body);
-    font-weight: 600;
+    color: var(--yellow);
+    font-weight: 900;
+    line-height: 1.2;
+    text-wrap: balance;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
 }
+
+.personal-desc {
+    font-size: 0.5em;
+    font-weight: 400;
+}
+
+.personal-blur:hover {
+    box-shadow: 0 0 0 0.1em var(--yellow);
+}
+
+.personal-card:hover img,
+.personal-card:focus-within img {
+    filter: blur(0.2cqw);
+    transform: scale(1.06);
+}
+
+.personal-card:hover .details,
+.personal-card:focus-within .details {
+    opacity: 1;
+}
+
+.personal-swiper .swiper-pagination {
+    display: none;
+}
+
 
 @media (max-width: 900px) {
 
@@ -502,6 +590,21 @@ a.active {
         font-size: 2rem;
     }
 
+    .more {
+        display: none;
+    }
+
+    .more-mobile {
+        display: block;
+        margin-top: 0.8rem;
+        color: var(--yellow);
+        font-size: 0.8rem;
+        text-align: right;
+        font-weight: 500;
+        opacity: 0.50;
+        white-space: nowrap;
+    }
+
     .about-desc-cont {
         padding: 1.5rem;
         margin-bottom: 1.5rem;
@@ -516,11 +619,7 @@ a.active {
 
     .desc {
         font-size: 1.1rem;
-    }
-
-    .personal-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1rem;
+        margin-top: 0.5rem;
     }
 
     .personal-card img {
@@ -530,6 +629,8 @@ a.active {
     .personal-label {
         font-size: 1rem;
     }
+
+
 }
 
 /* SKILLS SECTION */
@@ -565,13 +666,13 @@ a.active {
     font-size: 1.6em;
     box-shadow: 0 0 0 0 var(--yellow),
         inset 0 0 0 0.1cqw var(--yellow);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .skills-card:hover {
     background: var(--yellow);
     transform: translate(-0.3cqw, -0.3cqw);
-    box-shadow: 0.6cqw 0.6cqw 0 0 var(--paper),
-        inset 0 0 0 0.1cqw var(--paper);
+    box-shadow: 0.6cqw 0.6cqw 0 0 var(--paper);
 }
 
 @media (max-width: 900px) {
@@ -645,13 +746,14 @@ a.active {
     transform: translate(-0.3cqw, -0.3cqw);
     box-shadow: 0.4cqw 0.4cqw 0 0 var(--paper),
         inset 0 0 0 0.1cqw var(--paper);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .contact-email {
     padding: 2.9cqw;
     background: var(--charcoal);
     color: var(--white);
-    border: 2px dashed var(--yellow);
+    border: 2px dashed rgb(from var(--yellow) r g b / 0.4);
 }
 
 .email-head {
@@ -678,6 +780,7 @@ a.active {
     padding: 0.6em 1em;
     box-shadow: 0 0 0 0 var(--yellow),
         inset 0 0 0 0.1cqw var(--yellow);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .email-link:hover {
@@ -709,4 +812,177 @@ a.active {
         padding: 2rem;
     }
 }
-    
+
+
+/* EDUCATION SECTION */
+
+.educ-inner {
+    padding: 6.8cqw 7cqw 5cqw;
+    font-size: 1.4cqw;
+}
+
+.educ-head {
+    font-size: 4cqw;
+    letter-spacing: 0.3cqw;
+    color: var(--white);
+    padding-bottom: 1cqw;
+}
+
+.educ-school {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6cqw;
+}
+
+.educ-id {
+    background: var(--paper);
+    color: var(--black);
+    box-shadow: 0 0 0 0 var(--yellow),
+        inset 0 0 0 0.1cqw var(--yellow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.educ-id:hover,
+.educ-open {
+    transform: translate(-0.3cqw, -0.3cqw);
+    box-shadow: 0.6cqw 0.6cqw 0 0 var(--yellow);
+}
+
+.educ-header {
+    display: grid;
+    grid-template-columns: 3em 1fr auto 2em;
+    align-items: center;
+    gap: 1.2em;
+    width: 100%;
+    padding: 0.9em 1em;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.educ-header:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: -4px;
+}
+
+.educ-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.1em;
+}
+
+.educ-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+}
+
+.school-name {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.95em;
+    line-height: 1.2;
+}
+
+.program {
+    font-family: var(--font-body);
+    font-size: 0.87em;
+    letter-spacing: 0.05em;
+}
+
+.educ-expand {
+    width: 2em;
+    height: 2em;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--black);
+    font-size: 0.9em;
+    transition: transform 0.25s, background 0.25s;
+}
+
+.educ-id.open .educ-expand {
+    background: var(--yellow);
+    transform: rotate(45deg);
+}
+
+.educ-desc-cont {
+    margin: 0 1em;
+    padding: 1em 0 1.3em 4.2em;
+    border-top: 1px dashed var(--light);
+}
+
+.educ-desc {
+    font-family: var(--font-body);
+    font-size: 1em;
+    font-weight: 900;
+    margin-bottom: 0.5em;
+}
+
+.educ-desc-cont ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    font-family: var(--font-body);
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+.educ-desc-cont li {
+    position: relative;
+    padding-left: 1.5em;
+}
+
+.educ-desc-cont li::before {
+    content: "✦ ";
+}
+
+@media (max-width: 900px) {
+    .educ-inner {
+        font-size: 1rem;
+    }
+
+    .educ-head {
+        font-size: 2rem;
+        line-height: 1.1;
+        padding-bottom: 1.2rem;
+    }
+
+    .educ-school {
+        gap: 1.5rem;
+    }
+
+    .educ-id {
+        box-shadow: 0 0 0 0 var(--yellow),
+            inset 0 0 0 2px var(--yellow);
+    }
+
+    .educ-id:hover,
+    .educ-id.open {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 0  var(--yellow),
+            inset 0 0 0 2px var(--yellow);
+    }
+
+
+    /* better layout in mobile view */
+    /* the details are not crowded */
+    .educ-header {
+        grid-template-columns: 3em 1fr 2em;
+        grid-template-areas: "logo title toggle"
+                            "year year year";
+        row-gap: 0.8em;
+    }
+
+    .educ-logo   { grid-area: logo; }
+    .educ-title  { grid-area: title; }
+    .educ-expand { grid-area: toggle; }
+    .educ-year   { grid-area: year; justify-self: start; }
+
+    .educ-desc-cont {
+        padding-left: 0;
+    }
+}

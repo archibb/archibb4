@@ -1,5 +1,5 @@
 const skillSet = [
-    "HTML", "CSS", "React", "Git & Github", "UX/UI Design" 
+    "HTML", "CSS", "React", "Git & Github", "UX/UI Design"
 ]
 
 function Skills() {
