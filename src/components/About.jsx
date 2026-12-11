@@ -1,5 +1,7 @@
 import { Swiper, SwiperSlide } from "swiper/react"
+import { motion, useInView } from "motion/react"
 import "swiper/css"
+import ScrollAnimation from "../components/ScrollAnimation"
 import about from '../assets/about-profile.jpg'
 import td from '../assets/personal/taxi-driver.jpg'
 import dc from '../assets/personal/detective-conan.jpg'
@@ -31,12 +33,20 @@ function About() {
             <div className="about-cont">
 
                 <div className="about-img-cont"> 
-                    <div className="about-img"> 
-                        <img src={about} alt="photo of iza bless" />
+                    <div className="about-img">
+
+                        <ScrollAnimation direction="up" delay={0.3}> 
+                        <div
+                            className="about-photo">
+
+                                <img src={about} alt="photo of hero" />
+                        </div>
+                        </ScrollAnimation>
                     </div>
                 </div>
 
                 <div className="about-all">
+                    <ScrollAnimation direction="up" delay={0.30}>
                     <div className="about-head">
 
                         <h2>
@@ -44,7 +54,10 @@ function About() {
                         </h2>
 
                     </div>
+                    </ScrollAnimation>
 
+
+                    <ScrollAnimation delay={0.30}> 
                     <div className="about-desc-cont">
                         <div className="about-desc">
                             <p className="head-desc"> I'm <span className="desc-yellow"> Iza Bless Baridji</span>, a sophomore from 
@@ -61,7 +74,10 @@ function About() {
                             </p>
                         </div>            
                     </div>
+                    </ScrollAnimation>
 
+
+                    <ScrollAnimation delay={0.3}>
                     <div className="personal-cont">
                         <div className="personal-header">
 
@@ -114,7 +130,8 @@ function About() {
                         <span className="more-mobile">
                             Swipe for more →
                         </span>
-                    </div>   
+                    </div>
+                    </ScrollAnimation> 
                 </div>       
             </div>
         </section>

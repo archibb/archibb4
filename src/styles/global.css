@@ -215,6 +215,16 @@ a.active {
     }
 }
 
+/* SCROLL ANIMATION */
+
+.revel {
+    height: 100%;
+}
+
+.reveal > * {
+    height: 100%;
+}
+
 /* HERO SECTION */
 
 .hero-cont {
@@ -376,38 +386,31 @@ a.active {
     padding: 6.8cqw 2cqw 6.8cqw 7cqw;
 }
 
-.about-img img {
-    --corner: 4cqw;        /* size of the corners */
-    --thick: 0.35cqw;     /* thickness of the border */
-    --gap: 1.5cqw;      /* gap between border and image */
+.about-photo {
+    border-radius: 12px;
+    animation: edge-glow 3s ease-in-out infinite;
+}
 
+.about-img img {
     width: 100%;
     aspect-ratio: 3/4;
     object-fit: cover;
-
-    padding: calc(var(--gap) + var(--thick));
-    outline: var(--thick) solid var(--yellow);
-    outline-offset: calc(-1 * var(--thick));
-
-    /* creates four corner border */
-
-    -webkit-mask:
-        conic-gradient(at var(--corner) var(--corner), #0000 75%, #000 0)
-        0 0 / calc(100% - var(--corner)) calc(100% - var(--corner)),
-        linear-gradient(#000 0 0) content-box;
-
-        /* for web compatibility */
-    mask:
-        conic-gradient(at var(--corner) var(--corner), #0000 75%, #000 0)
-        0 0 / calc(100% - var(--corner)) calc(100% - var(--corner)),
-        linear-gradient(#000 0 0) content-box;
-
-    transition: 0.4s;
-    cursor: pointer;
+    padding: 0.5cqw;
+    border: 2px solid var(--yellow);
+    border-radius: 5px;
 }
 
-.about-img img:hover {
-    outline-offset: calc(var(--gap) / -1); 
+@keyframes edge-glow {
+    0%, 100% { 
+        box-shadow: 0 0 6px rgba(245, 212, 0, 0.25); 
+    }
+    50% { 
+        box-shadow: 0 0 22px rgba(245, 212, 0, 0.6); 
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-photo { animation: none; }
 }
 
 .about-all {

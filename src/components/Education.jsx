@@ -2,6 +2,7 @@ import { useState } from 'react'
 import univlogo from '../assets/cvsu.png'
 import hslogo from '../assets/gvbinhs.png'
 import elemlogo from '../assets/les.png'
+import ScrollAnimation from './ScrollAnimation'
 
 
 
@@ -82,16 +83,18 @@ function Education() {
         <section className="educ section" id="educ">
             <div className="educ-cont">
                 <div className="educ-inner">
+                    <ScrollAnimation direction="up" delay={0.20}> 
                     <h2 className="educ-head"> ACADEMIC <span className="head-yellow">BACKGROUND </span></h2>
-
+                    </ScrollAnimation>
 
                     <ul className="educ-school">
-                        {school.map((school) => {
+                        {school.map((school, i) => {
                             const isOpen = openId === school.id; 
                 
 
                         return (
-                            <li key={school.id} className={`educ-id ${isOpen ? 'open' : ''}`}>
+                            <ScrollAnimation as="li" key={school.id} direction="left" delay={i * 0.08}>
+                            <div className={`educ-id ${isOpen ? 'open' : ''}`}>
 
                             <button 
                                 type="button" 
@@ -123,7 +126,8 @@ function Education() {
                                         </ul>
                                 </div>
                             )}
-                            </li>
+                            </div>
+                            </ScrollAnimation>
                         );
                     })}
                 </ul>
